@@ -14,16 +14,20 @@ if [ ! -f .env ]; then
   exit 1
 fi
 
-if [ ! -d .venv ]; then
+VENV_DIR=".venv"
+if [ ! -x "$VENV_DIR/bin/python" ] && [ -e "$VENV_DIR" ]; then
+  VENV_DIR=".venv_unix"
+fi
+if [ ! -x "$VENV_DIR/bin/python" ]; then
   echo "Creando entorno virtual..."
-  python3 -m venv .venv
+  python3 -m venv "$VENV_DIR"
 fi
 
 echo "Instalando o verificando dependencias..."
-.venv/bin/python -m pip install -r requirements.txt
+"$VENV_DIR/bin/python" -m pip install -r requirements.txt
 
 echo ""
 echo "Abre en el navegador: http://127.0.0.1:5000"
 echo "Para detener la aplicacion usa Ctrl + C."
 echo ""
-.venv/bin/python app.py
+"$VENV_DIR/bin/python" app.py

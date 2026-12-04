@@ -15,7 +15,7 @@ WINDOWS - FORMA MAS FACIL
 -------------------------
 1. Descomprime el ZIP.
 2. Abre Visual Studio Code.
-3. Selecciona Archivo > Abrir carpeta y elige SmartPass_360_Demo.
+3. Selecciona Archivo > Abrir carpeta y elige SmartPass_360.
 4. Haz doble clic en iniciar_windows.bat.
 5. La primera vez se creara .env. Abre ese archivo.
 6. Pega tu cadena completa de Atlas en MONGO_URI.
